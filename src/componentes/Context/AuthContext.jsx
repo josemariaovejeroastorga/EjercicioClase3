@@ -1,11 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-import {
-getAuth,
-onAuthStateChanged,
-signOut,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword
-} from "firebase/auth";
+import {getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword} from "firebase/auth";
 import { getFirestore, doc, getDoc } from 'firebase/firestore';
 // 1. Crear el contexto
 export const AuthContext = createContext();
