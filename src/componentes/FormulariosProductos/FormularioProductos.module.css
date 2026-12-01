@@ -35,6 +35,18 @@
     box-shadow: 3px 3px 3px;
 }
 
+.campoDetalles textarea {
+  width: 100%;
+  min-height: 80px;
+  box-sizing: border-box;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+  overflow-y: hidden;
+}
+
 .campo input {
     flex: 1;
     width: 75%;

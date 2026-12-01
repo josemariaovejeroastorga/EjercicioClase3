@@ -1,13 +1,14 @@
 import styles from "./FormularioProductos.module.css"
-function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, handleChangeImage, loading}) {
+const ajustarAltura = (e) => {
+  e.target.style.height = "auto";
+  e.target.style.height = `${e.target.scrollHeight}px`;
+};
+function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, handleChangeImage,
+    loading, editionMode=false, onCancelar}){
     return(
-    <>
-    {loading && (
-        <p>Subiendo imagen, por favor esperá ...</p>
-    )}
-    <form onSubmit={handleChangeOutput}>
-        <h3 className={styles.titulo}>Agregar un nuevo producto</h3>
-        <div className={styles.formulario}>
+        //{loading && (<p>Subiendo imagen, por favor esperá ...</p>)}
+            <form onSubmit={handleChangeOutput} className={styles.formulario}>
+                <h3> { editionMode ? "Editar producto" : "Agregar nuevo producto"}</h3>
                 <div className={styles.campo}>
                             <label htmlFor="id">Id</label>
                             <input 
@@ -17,6 +18,8 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
                                 placeholder="Pre"
                                 value={datosForm.id}
                                 onChange={handleChangeInput}
+                                disabled={editionMode}
+                                required
                             />
                 </div>
                 
@@ -29,6 +32,7 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
                                 placeholder="Módulo Premium"
                                 value={datosForm.nombre}
                                 onChange={handleChangeInput}
+                                required
                             />
                 </div>
                 <div className={styles.campo}>
@@ -40,6 +44,7 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
                                 name="precio"
                                 value={datosForm.precio}
                                 onChange={handleChangeInput}
+                                required
                              />
                 </div>
                 <div className={styles.campo}>
@@ -51,6 +56,9 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
                                 name="stock"
                                 value={datosForm.stock}
                                 onChange={handleChangeInput}
+                                min='0'
+                                step='1'
+                                required
                             />
                 </div>
                 <div className={styles.campo}>
@@ -64,14 +72,40 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
                                 onChange={handleChangeImage}
                             />
                 </div>
+                <div className={styles.campoDetalles}>
+                <label htmlFor="detalles">Detalles:</label>
+                <textarea
+                    id="detalles"
+                    name="detalles"
+                    value={datosForm.detalles}
+                    onChange={handleChangeInput}
+                    onInput={ajustarAltura}
+                    rows='3'
+                    placeholder="Ingresá los detalles del producto"
+                />
+            </div>
+
+            <div>
+                <label htmlFor="oferta">Producto en oferta:</label>
+                <input
+                    id="oferta"
+                    type="checkbox"
+                    name="oferta"
+                    checked={datosForm.oferta}
+                    onChange={handleChangeInput}
+                />
+            </div>
             
-        </div>
-        <div className={styles.divbutton}>
-            <button type="submit"
-              disable={loading}>{loading ? "Subiendo imagen ..." : "Agregar producto"}
-            </button>
-        </div>
-    </form>
-    </>
-)}
+        
+                <div className={styles.divbutton}>
+                    <button type="submit">
+                        {editionMode ? "Actualizar Producto" : "Agregar producto"}
+                    </button>
+                    {editionMode && (
+                        <button type="button" onClick={onCancelar}>Cancelar edición</button>
+                    )}
+                </div>
+        </form>
+    )
+}
 export default FormularioProducto

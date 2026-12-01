@@ -6,6 +6,8 @@ import { Routes, Route } from 'react-router-dom';
 import Directorio from '../Directorio/Directorio';
 import DetalleItem from '../DetallesItems/DetallesItems';
 import Cart from '../Cart/Cart';
+import Gestion from '../Gestion/Gestion';
+import Login from '../Login/Login';
 function App () {
     return (
         <Routes>
@@ -19,6 +21,8 @@ function App () {
                                                 Mensaje={'AGREGAR NUEVO PRODUCTO'}/>}/>
                 <Route path="/componentes/DetallesItems/:id" element={<DetalleItem />}/>
                 <Route path="/componentes/Cart" element={<Cart />}/>
+                <Route path='/Gestion' element={<Gestion/>}/>
+                <Route path='/Login' element={<Login/>}/>
             </Route>
         </Routes>);
 }
