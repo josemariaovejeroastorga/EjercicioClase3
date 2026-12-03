@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 import { actualizarProducto, readProductos } from "../../services/ProductosServices";
-import { crearProducto } from "../../services/ProductosServices";
+import { crearProducto, eliminarProducto } from "../../services/ProductosServices";
 import styles from "./Gestion.module.css";
 import FormularioProducto from "../FormulariosProductos/FormularioProductos";
 import ListadoProductos from "../../ListadoProductos/ListadoProductos";
 
 const estadoInicialForm = {
-  id: "",
-  nombre: "",
-  precio: "",
-  stock: "",
-  imagen: "",
-  detalles: "",
-  oferta: false,
+    id: "",
+    nombre: "",
+    precio: "",
+    stock: "",
+    imagen: "",
+    detalles: "",
+    oferta: false,
 };
 
 function Gestion() {
@@ -23,36 +23,38 @@ function Gestion() {
     const [productoAEditar, setProductoAEditar] = useState(null);
 
     useEffect(() => {
-    if (productoAEditar) {
-        setDatosForm({
-            id: productoAEditar.id,
-            nombre: productoAEditar.nombre ?? "",
-            precio: String(productoAEditar.precio ?? ""),
-            stock: String(productoAEditar.stock ?? ""),
-            imagen: productoAEditar.imagen ?? "",
-            detalles: productoAEditar.detalles ?? "",
-            oferta: productoAEditar.oferta ?? false
-        });
-    } else {
-        setDatosForm(estadoInicialForm);
-    }
-}, [productoAEditar]);
+        if (productoAEditar) {
+            setDatosForm({
+                id: productoAEditar.id,
+                nombre: productoAEditar.nombre ?? "",
+                precio: String(productoAEditar.precio ?? ""),
+                stock: String(productoAEditar.stock ?? ""),
+                imagen: productoAEditar.imagen ?? "",
+                detalles: productoAEditar.detalles ?? "",
+                oferta: productoAEditar.oferta ?? false
+            });
+        } else {
+            setDatosForm(estadoInicialForm);
+        }
+    }, [productoAEditar]);
 
-    const handleChange = (evento) => {
-        const {name, value, type, checked} = event.target;
+    const handleChangeInput = (evento) => {
+        const { name, value, type, checked } = evento.target;
         setDatosForm((prev) => ({
-            ...prev, [name]:type === 'checkbox' ? checked:value
+            ...prev, [name]: type === 'checkbox' ? checked : value
         }));
+
+
     };
     const manejarEditar = (producto) => {
-    setProductoAEditar({ ...producto });
-};
+        setProductoAEditar({ ...producto });
+    };
 
     const cancelarEdicion = () => {
-    setProductoAEditar(null);
-};
+        setProductoAEditar(null);
+    };
 
-    const editionMode = Boolean (productoAEditar);
+    const editionMode = Boolean(productoAEditar);
 
     useEffect(() => {
         const cargarProductos = async () => {
@@ -100,57 +102,91 @@ function Gestion() {
         try {
             if (productoAEditar) {
 
-                                        const actualizado = await actualizarProducto(producto);
+                const actualizado = await actualizarProducto(producto);
 
-                                        setProductos((prev)=>
-                                        prev.map((prod) => prod.id === actualizado.id ? actualizado : prod)
-                                        );
-                
-                                        setProductoAEditar(null);
+                setProductos((prev) =>
+                    prev.map((prod) =>
+                        prod.id === actualizado.id ? actualizado : prod)
+                );
 
-                                        alert("Producto actualizado correctamente");
-                                    }else
-                                    {
+                setProductoAEditar(null);
+                setDatosForm(estadoInicialForm);
 
-                                        const creado = await crearProducto(producto);
-                                        if(!creado) {
-                                        alert('Ya existe un producto con ese Id')
-                                    }
+                alert("Producto actualizado correctamente");
+            }
+            else {
 
-                                 return;
-                                 }
+                const creado = await crearProducto(producto);
+                if (!creado) {
+                    alert('Ya existe un producto con ese Id')
+                    return;
+                }
 
-            setProductos((prev) => [...prev, creado]);
-            setDatosForm(estadoInicialForm);
-            alert("Producto creado correctamente.");
-        } catch (error) {
-            console.error(error);
-            alert("No se pudo guardar el producto.");
+                setProductos((prev) => [...prev, creado]);
+                setDatosForm(estadoInicialForm);
+                alert("Producto creado correctamente.");
+            }
+            }catch (error) {
+                            console.error(error);
+                            alert("No se pudo guardar el producto.");
+                                        }
+        };
+
+        if (cargando) {
+            return <p>Cargando productos...</p>;
         }
-    };
 
-    if (cargando) {
-        return <p>Cargando productos...</p>;
+        if (error) {
+            return <p>Error: {error}</p>;
+        }
+        const manejarEliminar = async (id) => {
+
+            const confirmar = window.confirm(
+                "¿Desea eliminar este producto? Esta acción no se puede deshacer."
+            );
+
+            if (!confirmar) {
+                return;
+            }
+
+            try {
+                await eliminarProducto(id);
+
+                setProductos((prev) =>
+                    prev.filter((prod) => prod.id !== id)
+                );
+
+                if (productoAEditar?.id === id) {
+                    setProductoAEditar(null);
+                }
+
+                alert("Producto eliminado correctamente.");
+
+            } catch (error) {
+                console.error(error);
+                alert("No se pudo eliminar el producto.");
+            }
+        };
+
+
+        return (
+
+            <div className={"styles.container"}>
+                <h2>Gestión de productos</h2>
+                <FormularioProducto
+                    datosForm={datosForm}
+                    handleChangeInput={handleChangeInput}
+                    handleChangeOutput={handleChangeOutput}
+                    editionMode={editionMode}
+                    onCancelar={cancelarEdicion}
+                />
+                <ListadoProductos
+                    productos={productos}
+                    onEditar={manejarEditar}
+                    onEliminar={manejarEliminar}
+                />
+            </div>
+        );
     }
 
-    if (error) {
-        return <p>Error: {error}</p>;
-    }
-
-    
-    return (
-        //<FormularioProducto
-        //    datosForm={datosForm}
-          //  handleChange={handleChange}
-            //handleChangeOutput={handleChangeOutput}
-            //editionMode={editionMode}
-            //onCancelar={cancelarEdicion}
-        ///>
-        <ListadoProductos
-            productos={productos}
-            onEditar={manejarEditar}
-            />
-    );
-}
-
-export default Gestion;
+    export default Gestion;

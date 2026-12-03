@@ -4,13 +4,13 @@ const ajustarAltura = (e) => {
   e.target.style.height = `${e.target.scrollHeight}px`;
 };
 function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, handleChangeImage,
-    loading, editionMode=false, onCancelar}){
+    editionMode=false, onCancelar}){
     return(
         //{loading && (<p>Subiendo imagen, por favor esperá ...</p>)}
             <form onSubmit={handleChangeOutput} className={styles.formulario}>
                 <h3> { editionMode ? "Editar producto" : "Agregar nuevo producto"}</h3>
                 <div className={styles.campo}>
-                            <label htmlFor="id">Id</label>
+                            <label htmlFor="id">ID:</label>
                             <input 
                                 id="id"
                                 type="text"
@@ -24,7 +24,7 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
                 </div>
                 
                 <div className={styles.campo}>
-                            <label htmlFor="nombre">Nombre del Producto</label>
+                            <label htmlFor="nombre">Nombre:</label>
                             <input
                                 id="nombre"
                                 type="text"
@@ -36,7 +36,7 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
                             />
                 </div>
                 <div className={styles.campo}>
-                            <label htmlFor="precio">Precio</label>
+                            <label htmlFor="precio">Precio:</label>
                             <input
                                 id="precio"
                                 type="number"
@@ -44,6 +44,8 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
                                 name="precio"
                                 value={datosForm.precio}
                                 onChange={handleChangeInput}
+                                min='0.01'
+                                step='0.01'
                                 required
                              />
                 </div>
@@ -68,7 +70,6 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
                                 type="file" 
                                 placeholder="módulo premium.jpg"
                                 name="imagen"
-                                value={datosForm.imagen}
                                 onChange={handleChangeImage}
                             />
                 </div>
@@ -99,7 +100,7 @@ function FormularioProducto ({datosForm, handleChangeInput, handleChangeOutput, 
         
                 <div className={styles.divbutton}>
                     <button type="submit">
-                        {editionMode ? "Actualizar Producto" : "Agregar producto"}
+                        {editionMode ? "Actualizar Producto" : "Guardar producto"}
                     </button>
                     {editionMode && (
                         <button type="button" onClick={onCancelar}>Cancelar edición</button>

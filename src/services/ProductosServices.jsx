@@ -1,4 +1,5 @@
-import {collection, getDocs, doc, getDoc, updateDoc} from "firebase/firestore";
+import {collection, getDocs, doc, setDoc, getDoc, updateDoc,
+deleteDoc} from "firebase/firestore";
 import { db } from "../../Firestore/config";
 
 const productosDB = collection (db, "productos");
@@ -39,4 +40,9 @@ export const actualizarProducto = async (producto) => {
     await updateDoc (docRef, datosProducto);
     return { ...datosProducto, id:idLimpio};
 
+};
+export const eliminarProducto = async (id) => {
+    const docRef = doc(db, "productos", id);
+
+    await deleteDoc(docRef);
 };
