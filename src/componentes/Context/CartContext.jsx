@@ -5,7 +5,7 @@ import { useState } from "react";
 export const CartContext = createContext()
 //consumer
 
-export const useCart = () => { //custom hook
+export const useCart = () => { 
     const context = useContext(CartContext);
     if (!context) {
         throw new Error(

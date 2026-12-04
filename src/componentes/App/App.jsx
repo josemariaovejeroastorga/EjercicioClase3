@@ -8,11 +8,14 @@ import DetalleItem from '../DetallesItems/DetallesItems';
 import Cart from '../Cart/Cart';
 import Gestion from '../Gestion/Gestion';
 import Login from '../Login/Login';
+import Inicio from '../Inicio/Inicio';
+import ProtectedRoute from '../ProtectedRoute/ProtectedRoute';
 function App () {
     return (
         <Routes>
             <Route element={<Layout />}>
-                <Route path="/" element={<h1>Página de incio</h1>}/>
+                <Route path='/componentes/Inicio' element={<Inicio/>}/>
+                <Route path='/' element={<Inicio/>}/>
                 <Route path="/componentes/Productos" element={<Productos 
                                                     Mensaje={'SELECCIONA UNO DE NUESTROS DESARROLLOS SEGUN TUS NECESIDADES'}/>}/>
                 <Route path="/componentes/Directorio" element={<Directorio
@@ -21,8 +24,11 @@ function App () {
                                                 Mensaje={'AGREGAR NUEVO PRODUCTO'}/>}/>
                 <Route path="/componentes/DetallesItems/:id" element={<DetalleItem />}/>
                 <Route path="/componentes/Cart" element={<Cart />}/>
-                <Route path='/Gestion' element={<Gestion/>}/>
+                <Route path='/Gestion' element={<ProtectedRoute rolesPertmitidos={['admin']}>
+                <Gestion/>
+                </ProtectedRoute>}/>
                 <Route path='/Login' element={<Login/>}/>
+                
             </Route>
         </Routes>);
 }
