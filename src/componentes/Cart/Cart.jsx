@@ -1,10 +1,16 @@
 import { useCart } from "../Context/CartContext";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Discount } from "../Discount/Discount";
 import styles from './Cart.module.css'
 
 const Cart = () => {
-    const { cart, clearCart, getCartTotal } = useCart();
+    const { cart, clearCart, getCartTotal, discountAmount, coupon, total, subtotal } = useCart();
     const navigate=useNavigate();
+    const [showDiscount, setShowDiscount] = useState(false);
+    const toggleDiscount = () => {
+        setShowDiscount((prev) => !prev);
+    };
     const handleCheckOut = () => {
     clearCart();
     alert("Gracias por su compra!!!");
@@ -32,7 +38,27 @@ const Cart = () => {
                     <p>Subtotal: ${item.precio * item.quantity}</p>
                 </div>
             ))}
-            <h3>Total a pagar: ${getCartTotal()}</h3>
+             <div>
+            <button type="button" className={styles.button} onClick={toggleDiscount}>
+            {coupon ? `Cupón (${coupon.code})` : 'Descuento'}
+            </button>
+            </div>
+            {(showDiscount || coupon) && (
+            <Discount onClose={() => setShowDiscount(false)} />
+            )}
+            <div className="cart-summary">
+            {coupon ? (
+                <>
+                    <p>Subtotal: ${subtotal.toFixed(2)}</p>
+                    <p>Descuento ({coupon.code}): -${discountAmount.toFixed(2)}</p>
+                    <h3>Total con descuento: ${total.toFixed(2)}</h3>
+                </>
+                ) : (
+                <h3>Total: ${subtotal}</h3>
+            )}
+            
+            </div>
+            
             <button onClick={clearCart} className={styles.Link}>Vaciar Carrito</button>
             <button onClick={handleCheckOut} className={styles.Link}>
             Finalizar compra
